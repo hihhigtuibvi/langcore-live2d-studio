@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "deino",
+  "order": 20,
+  "accent": "#7e91c8",
+  "assetBase": "./characters/deino",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0,
+      "offsetY": 0
+    }
+  },
+  "props": [],
+  "license": "User-provided Pokémon card artwork; rights reserved by respective owners; personal prototype only.",
+  "i18n": {
+    "zh-CN": {
+      "name": "单首龙",
+      "studioTitle": "单首龙 Live2D",
+      "tagline": "卡牌原画角色包",
+      "featureHint": "三层原画测试模型 · V0.2",
+      "keywords": "单首龙 宝可梦 deino"
+    },
+    "en": {
+      "name": "Deino",
+      "studioTitle": "Deino Live2D",
+      "tagline": "Card art character pack",
+      "featureHint": "Three-layer source-art prototype · V0.2",
+      "keywords": "deino pokemon dragon"
+    }
+  }
+}

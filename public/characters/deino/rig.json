@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "modelName": "单首龙 Deino · card art prototype",
+  "version": "0.2.0",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    377,
+    560
+  ],
+  "neckPivot": [
+    417,
+    580
+  ],
+  "eyeLCenter": [
+    334,
+    515
+  ],
+  "eyeRCenter": [
+    287,
+    515
+  ],
+  "mouthCenter": [
+    321,
+    550
+  ],
+  "parts": [
+    {
+      "id": "whale_tail",
+      "name": "Tail",
+      "nameZh": "尾巴",
+      "group": "accessory",
+      "zIndex": 0,
+      "pivot": [
+        572,
+        613
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/deino/parts/whale_tail.png",
+      "bounds": {
+        "x": 553,
+        "y": 551,
+        "w": 80,
+        "h": 90
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body and legs",
+      "nameZh": "躯干与四肢",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        417,
+        560
+      ],
+      "meshCols": 16,
+      "meshRows": 20,
+      "src": "./characters/deino/parts/body_inner.png",
+      "bounds": {
+        "x": 302,
+        "y": 526,
+        "w": 313,
+        "h": 315
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Head and fringe",
+      "nameZh": "头部与刘海",
+      "group": "head",
+      "zIndex": 2,
+      "pivot": [
+        377,
+        560
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/deino/parts/face_base.png",
+      "bounds": {
+        "x": 223,
+        "y": 278,
+        "w": 241,
+        "h": 303
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

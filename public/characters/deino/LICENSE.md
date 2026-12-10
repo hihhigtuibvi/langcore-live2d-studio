@@ -1,0 +1,1 @@
+User-supplied Pokémon card artwork; original rights remain with respective rights holders. No new license granted. Personal, non-commercial prototype. Not a claim of official affiliation or permission to redistribute.
