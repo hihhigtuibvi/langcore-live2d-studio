@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "modelName": "单首龙 Deino · card art prototype",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "canvasWidth": 864,
   "canvasHeight": 1152,
   "headPivot": [
@@ -21,8 +21,8 @@
     515
   ],
   "mouthCenter": [
-    321,
-    550
+    318,
+    554
   ],
   "parts": [
     {
@@ -87,6 +87,52 @@
         "y": 278,
         "w": 241,
         "h": 303
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity_surface",
+      "name": "Open mouth",
+      "nameZh": "张嘴",
+      "group": "face",
+      "zIndex": 3,
+      "pivot": [
+        318,
+        554
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "clipBy": "face_base",
+      "src": "./characters/deino/parts/mouth_cavity_surface.png",
+      "bounds": {
+        "x": 303,
+        "y": 549,
+        "w": 30,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout_surface",
+      "name": "Rounded mouth",
+      "nameZh": "圆唇",
+      "group": "face",
+      "zIndex": 4,
+      "pivot": [
+        318,
+        554
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "clipBy": "face_base",
+      "src": "./characters/deino/parts/mouth_pout_surface.png",
+      "bounds": {
+        "x": 308,
+        "y": 548,
+        "w": 20,
+        "h": 20
       },
       "visible": true,
       "opacity": 1

@@ -1258,6 +1258,21 @@ export class Live2DWebGLRenderer {
     this.tmpY = this.fLiveHeadPivotY + rx * this.fSinHeadRoll + ry * this.fCosHeadRoll;
   }
 
+  /** Surface mouth overlays share the painted face mesh deformation. */
+  private applySurfaceMouthTransformInPlace(x: number, y: number): void {
+    const face = this.partMap.get('face_base');
+    if (!face) {
+      this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.05);
+      return;
+    }
+    const b = face.meta.bounds;
+    const u = Math.max(0, Math.min(1, (x - b.x) / Math.max(1, b.w)));
+    const v = Math.max(0, Math.min(1, (y - b.y) / Math.max(1, b.h)));
+    evalCubicWarpDeltaInto(u, v, this.faceWarpDx, this.faceWarpDy, this.warpOut);
+    const chinLock = 1 - Math.pow(Math.max(0, (v - 0.58) / 0.42), 1.5) * 0.68;
+    this.applyHeadTransformInPlace(x + this.warpOut[0], y + this.warpOut[1], 0.42 * chinLock, 0.36 * chinLock, 0.055);
+  }
+
   private applyNeckDeformInPlace(xIn: number, yIn: number): void {
     const neckT = Math.max(0, Math.min(1.4, (this.fNeckCollarY - yIn) / this.fNeckSpan));
     if (neckT <= 0.0001) {
@@ -1743,17 +1758,19 @@ export class Live2DWebGLRenderer {
           const dispPerp = amp1 + amp2 + travelingWave;
           const dispSpine = -Math.abs(p.ParamTailSway) * 6.5 * sTip + (breath - 0.5) * 3.5 * s;
 
-          x += tailSpine.perpX * dispPerp + tailSpine.dirX * dispSpine;
-          y += tailSpine.perpY * dispPerp + tailSpine.dirY * dispSpine;
+          // Preserve long-tail tuning, but scale displacement for compact tail rigs.
+          const tailGain = Math.min(1, tailSpine.maxProj / 160);
+          x += (tailSpine.perpX * dispPerp + tailSpine.dirX * dispSpine) * tailGain;
+          y += (tailSpine.perpY * dispPerp + tailSpine.dirY * dispSpine) * tailGain;
           const rotBase = p.ParamTailSway * 0.14 - bzRad * 0.28 + bx * 0.06;
           this.rotate2DInPlace(
             x,
             y,
             tailSpine.rootX,
             tailSpine.rootY,
-            rotBase * Math.min(1, s * 1.35)
+            rotBase * Math.min(1, s * 1.35) * tailGain
           );
-          this.evalBodyPointInPlace(this.tmpX, this.tmpY, 0.92, true);
+          this.evalBodyPointInPlace(this.tmpX, this.tmpY, tailGain < 1 ? 1 : 0.92, true);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2111,7 +2128,8 @@ export class Live2DWebGLRenderer {
           const poutScaleY = 0.52 + mouthOpen * 0.68 + mouthFunnel * 0.16 - mouthPucker * 0.14;
           x = boxCx + (x - boxCx) * poutScaleX + this.fMouthShiftX * 0.85;
           y = boxCy + (y - boxCy) * poutScaleY;
-          this.applyHeadTransformInPlace(x, y, 0.77, 0.71, 0.05);
+          if (part.meta.id.endsWith('_surface')) this.applySurfaceMouthTransformInPlace(x, y);
+          else this.applyHeadTransformInPlace(x, y, 0.77, 0.71, 0.05);
           x = this.tmpX;
           y = this.tmpY;
           break;
@@ -2122,7 +2140,8 @@ export class Live2DWebGLRenderer {
           x = boxCx + (x - boxCx) * Math.max(0.42, this.fMouthScaleX) + this.fMouthShiftX;
           y = topY + (y - topY) * this.fMouthScaleY - mouthForm * 4.2 * cornerLift;
           y -= mouthX * (u - 0.5) * 4.8;
-          this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.05);
+          if (part.meta.id.endsWith('_surface')) this.applySurfaceMouthTransformInPlace(x, y);
+          else this.applyHeadTransformInPlace(x, y, 0.76, 0.70, 0.05);
           x = this.tmpX;
           y = this.tmpY;
           break;
